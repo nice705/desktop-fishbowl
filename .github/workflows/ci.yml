@@ -26,3 +26,61 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Check the Tauri shell
         run: cargo check -p desktop-fishbowl
+
+  # A downloadable app for a Windows PC that has no compiler.
+  # The artifact stays on this workflow run. It is not a GitHub Release.
+  windows-installer:
+    name: windows installer
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Tauri CLI 2.11.5
+        shell: pwsh
+        run: |
+          $url = "https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.11.5/cargo-tauri-x86_64-pc-windows-msvc.zip"
+          $dest = Join-Path $env:RUNNER_TEMP "tauri-cli"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Invoke-WebRequest -Uri $url -OutFile (Join-Path $dest "cli.zip")
+          Expand-Archive -Path (Join-Path $dest "cli.zip") -DestinationPath $dest -Force
+          echo $dest >> $env:GITHUB_PATH
+          cargo tauri --version
+      - name: Build the NSIS installer
+        working-directory: src-tauri
+        run: cargo tauri build --bundles nsis
+      - name: Collect the exe and installer
+        shell: pwsh
+        run: |
+          $out = Join-Path (Get-Location) "windows-artifact"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $roots = @("target", "src-tauri\target")
+          $exe = $null
+          $setup = $null
+          foreach ($root in $roots) {
+            if (-not (Test-Path $root)) { continue }
+            if (-not $exe) {
+              $exe = Get-ChildItem -Path $root -Recurse -Filter "desktop-fishbowl.exe" -ErrorAction SilentlyContinue |
+                Where-Object { $_.FullName -match '\\release\\desktop-fishbowl\.exe$' } |
+                Select-Object -First 1
+            }
+            if (-not $setup) {
+              $setup = Get-ChildItem -Path $root -Recurse -Filter "*-setup.exe" -ErrorAction SilentlyContinue |
+                Where-Object { $_.FullName -match '\\bundle\\nsis\\' } |
+                Select-Object -First 1
+            }
+          }
+          if (-not $exe) { throw "release exe was not produced" }
+          if (-not $setup) { throw "NSIS setup exe was not produced" }
+          Copy-Item $exe.FullName (Join-Path $out $exe.Name)
+          Copy-Item $setup.FullName (Join-Path $out $setup.Name)
+          Get-ChildItem $out | Format-Table Name, Length
+      - name: Upload the Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-fishbowl-windows
+          if-no-files-found: error
+          path: windows-artifact/*

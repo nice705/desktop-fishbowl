@@ -4,7 +4,11 @@ CI compiles the app and runs the domain tests. It does not open a desktop sessio
 
 ## Setup
 
-1. Install Rust stable, the Visual Studio C++ build tools, and the WebView2 runtime. Windows 11 already includes WebView2. Windows 10 needs the Evergreen runtime if it is missing.
+A Windows PC without Rust or Visual Studio can use the pull request's **windows installer** job. Download the `desktop-fishbowl-windows` artifact and run the `desktop-fishbowl_*_x64-setup.exe` file inside it. That installs the app. The same artifact also contains `desktop-fishbowl.exe`, which runs without the installer. Windows 11 already includes WebView2. Windows 10 needs the Evergreen WebView2 runtime if it is missing.
+
+To build locally instead:
+
+1. Install Rust stable, the Visual Studio C++ build tools, and the WebView2 runtime.
 2. From the repo root, install a Tauri 2 CLI and build:
 
    ```
@@ -13,7 +17,8 @@ CI compiles the app and runs the domain tests. It does not open a desktop sessio
    ```
 
    `cargo tauri dev` also works if something is serving `ui/` at `http://127.0.0.1:1420` (for example `python -m http.server 1420` from `ui/`).
-3. Use a PNG you already cut out, with a transparent background and the fish facing right (head on the right). Do not commit that file.
+
+Either way, use a PNG you already cut out, with a transparent background and the fish facing right (head on the right). Do not commit that file.
 
 ## Checks
 
