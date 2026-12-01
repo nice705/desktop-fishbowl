@@ -1,0 +1,12 @@
+[package]
+name = "fishbowl-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77.2"
+description = "Swim, sprite import, and app-data rules for desktop-fishbowl"
+license = "MIT"
+publish = false
+
+[dependencies]
+png = "0.17"
+serde = { version = "1", features = ["derive"] }

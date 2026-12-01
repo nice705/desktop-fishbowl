@@ -10,7 +10,7 @@ desktop-fishbowl (桌面鱼缸) is a lightweight Windows desktop aquarium. A tra
 
 The differentiator is the user's own fish. Generic screensaver fish are not the product.
 
-The repository is in planning. It is not runnable, and it contains no application code.
+Phase 1 is implemented: one transparent PNG, one fish, a click-through overlay, and a tray. It runs on Windows 10 and 11. Milestones 2 and 3 are not built.
 
 ## Goals
 
@@ -211,7 +211,7 @@ macOS is a later port of the same behavior, not a v1 deliverable and not automat
 
 ## Open questions
 
-These are unset on purpose. They are not hidden decisions.
+These were unset on purpose when the plan was written. Phase 1 code uses working defaults for questions 1, 4, 5, 6, 7, and 9: a Tauri webview canvas, Simplified Chinese tray labels, replacing the current fish, the primary-monitor work area (not the taskbar), pause leaving the fish where it is, and a single instance. The README records them. Edit this plan before changing those choices in code.
 
 1. **Renderer.** A canvas in the Tauri webview, or a Rust renderer in the window? Decide with phase 1 prototypes against installer size, transparency, and idle CPU.
 2. **Wave technique.** Mesh warp, a few soft body regions, shader displacement, or baked frames? The phase 1 look test picks this. Quality of that motion matters more than which method wins.
@@ -226,7 +226,7 @@ These are unset on purpose. They are not hidden decisions.
 
 ## Repository rules
 
-- Planning documents and the existing MIT license are the current contents. Application source does not belong in the repository until a later change implements it.
+- Phase 1 application source is in this repository. Later milestones still wait until the earlier acceptance holds. The MIT license stays as it is.
 - Keep `LICENSE` as it is, including `Copyright (c) 2026 nice705`.
 - Do not add personal fish photos, placeholder screenshots, or fake sample photographs.
 - Contributions should follow the milestone order and the settled decisions table. Change a settled decision in the plan first, in a reviewed edit, rather than drifting away from it in code.

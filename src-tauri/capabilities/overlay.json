@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "overlay",
+  "description": "The overlay listens for swim frames. It cannot read files or open the network.",
+  "windows": ["overlay"],
+  "permissions": ["core:default", "core:event:default", "allow-bootstrap"]
+}

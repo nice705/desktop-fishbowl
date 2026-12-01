@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>桌面鱼缸</title>
+    <style>
+      html,
+      body,
+      canvas {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        user-select: none;
+      }
+      canvas {
+        display: block;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="tank"></canvas>
+    <script src="app.js"></script>
+  </body>
+</html>
