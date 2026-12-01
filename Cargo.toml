@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/fishbowl-core", "src-tauri"]
+
+# Release only, and small. Symbols are stripped. The exe must stay in the
+# single-digit MB range because WebView2 comes from the system, not this file.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+debug = false
