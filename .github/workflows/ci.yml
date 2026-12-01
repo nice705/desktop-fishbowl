@@ -48,10 +48,11 @@ jobs:
           Invoke-WebRequest -Uri $url -OutFile (Join-Path $dest "cli.zip")
           Expand-Archive -Path (Join-Path $dest "cli.zip") -DestinationPath $dest -Force
           echo $dest >> $env:GITHUB_PATH
-          cargo tauri --version
       - name: Build the NSIS installer
         working-directory: src-tauri
-        run: cargo tauri build --bundles nsis
+        run: |
+          cargo tauri --version
+          cargo tauri build --bundles nsis
       - name: Collect the exe and installer
         shell: pwsh
         run: |
@@ -77,7 +78,17 @@ jobs:
           if (-not $setup) { throw "NSIS setup exe was not produced" }
           Copy-Item $exe.FullName (Join-Path $out $exe.Name)
           Copy-Item $setup.FullName (Join-Path $out $setup.Name)
-          Get-ChildItem $out | Format-Table Name, Length
+          # Single-digit MB. 9 MiB is the stop. A fatter file is not uploaded.
+          $limit = 9MB
+          $tooBig = $false
+          "## Windows build sizes" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+          Get-ChildItem $out | ForEach-Object {
+            $line = "{0}`t{1} bytes" -f $_.Name, $_.Length
+            Write-Host $line
+            $line | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            if ($_.Length -gt $limit) { $tooBig = $true }
+          }
+          if ($tooBig) { throw "installer or exe exceeds 9 MiB; not shipping this package" }
       - name: Upload the Windows app
         uses: actions/upload-artifact@v4
         with:

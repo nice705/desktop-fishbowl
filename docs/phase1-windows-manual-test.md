@@ -4,7 +4,7 @@ CI compiles the app and runs the domain tests. It does not open a desktop sessio
 
 ## Setup
 
-A Windows PC without Rust or Visual Studio can use the pull request's **windows installer** job. Download the `desktop-fishbowl-windows` artifact and run the `desktop-fishbowl_*_x64-setup.exe` file inside it. That installs the app. The same artifact also contains `desktop-fishbowl.exe`, which runs without the installer. Windows 11 already includes WebView2. Windows 10 needs the Evergreen WebView2 runtime if it is missing.
+A Windows PC without Rust or Visual Studio can use the pull request's **windows installer** job. Download the `desktop-fishbowl-windows` artifact and run the `desktop-fishbowl_*_x64-setup.exe` file inside it. That installs the app. The same artifact also contains `desktop-fishbowl.exe`, which runs without the installer. The package does not include the WebView2 runtime. Windows 11 already has it. Windows 10 needs the system Evergreen runtime installed separately if it is missing.
 
 To build locally instead:
 
